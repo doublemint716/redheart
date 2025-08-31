@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>动的爱心</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    canvas {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+<canvas id="heart"></canvas>
+<script>
+const canvas = document.getElementById("heart");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+function drawHeart(t) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "red";
+  ctx.beginPath();
+  for (let i = 0; i < Math.PI * 2; i += 0.01) {
+    let x = 16 * Math.pow(Math.sin(i), 3);
+    let y = -(13 * Math.cos(i) - 5 * Math.cos(2*i) - 2 * Math.cos(3*i) - Math.cos(4*i));
+    x *= 20 + 10 * Math.sin(t/500);
+    y *= 20 + 10 * Math.sin(t/500);
+    ctx.lineTo(canvas.width/2 + x, canvas.height/2 + y);
+  }
+  ctx.closePath();
+  ctx.fill();
+}
+
+function animate(t) {
+  drawHeart(t);
+  requestAnimationFrame(animate);
+}
+animate(0);
+</script>
+</body>
+</html>
